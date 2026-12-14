@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-SK | Mapatag</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f0fdf4;color:#1e293b;padding-bottom:20px}
+header{background:#14532d;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header b{font-size:17px}
+header button{background:#facc15;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;color:#14532d}
+nav{display:flex;gap:6px;overflow-x:auto;background:#166534;padding:10px;white-space:nowrap;position:sticky;top:52px;z-index:19}
+nav button{background:transparent;border:none;color:#fff;padding:8px 12px;border-radius:20px;font-weight:bold;flex-shrink:0}
+nav button.active{background:#fff;color:#166534}
+.hero{background:linear-gradient(135deg,#14532d,#16a34a,#22c55e);color:#fff;padding:26px 18px 22px;border-radius:0 0 24px 24px}
+.hero small{background:rgba(255,255,255,.22);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.hero h1{font-size:29px;line-height:1.15;margin:12px 0 8px}
+.hero h1 span{color:#fde047}
+.hero p{font-size:13.5px;opacity:.92}
+.hero-search{display:flex;gap:8px;margin-top:14px;background:#fff;border-radius:12px;padding:6px}
+.hero-search input{flex:1;border:none;outline:none;padding:10px;font-size:14px}
+.hero-search button{background:#14532d;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:bold}
+.hero-btns{display:flex;gap:8px;margin-top:12px}
+.hero-btns button{flex:1;border:none;padding:12px;border-radius:12px;font-weight:bold}
+.btn-green{background:#facc15;color:#14532d}
+.btn-white{background:#fff;color:#14532d}
+.stats-row{display:flex;gap:10px;padding:14px 14px 0}
+.stat{flex:1;background:#fff;border:none;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stat b{font-size:18px;color:#14532d;display:block}
+.stat small{color:#64748b;font-size:11px}
+.stat span{font-size:22px}
+.section{padding:16px 14px 0}
+.section h3{color:#14532d;font-size:16px;margin-bottom:10px}
+.quick{display:flex;gap:10px;overflow-x:auto}
+.quick button{flex-shrink:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;min-width:92px}
+.quick button span{font-size:22px;display:block}
+.quick button small{font-size:11px;font-weight:bold}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card-head h3{color:#14532d;font-size:15px}
+.card-head button{background:none;border:none;color:#16a34a;font-size:12px;font-weight:bold}
+.project{border:1px solid #eef2f7;border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.project-img{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.badge{font-size:10px;padding:4px 8px;border-radius:20px;font-weight:bold;display:inline-block;margin:2px 2px 0 0}
+.badge-yellow{background:#fef9c3;color:#854d0e}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-purple{background:#ede9fe;color:#5b21b6}
+.small-btn{background:#f1f5f9;border:none;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:bold}
+.btn{background:#16a34a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
+.btn2{background:#fff;color:#16a34a;border:1px solid #16a34a;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
+.btn-yellow{background:#facc15;color:#14532d;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
+input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.hidden{display:none}
+footer{background:#14532d;color:#fff;text-align:center;padding:18px;font-size:12px;margin:14px;border-radius:16px;line-height:1.6}
+footer button{background:none;border:none;color:#fde047;text-decoration:underline;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal .box{background:#fff;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:88vh;overflow:auto}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filter-row button{background:#f1f5f9;border:none;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.filter-row button.active{background:#14532d;color:#fff}
+.countdown{background:#fef9c3;color:#854d0e;font-size:11px;font-weight:bold;padding:3px 7px;border-radius:20px;display:inline-block;margin-top:4px}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#16a34a;width:65%}
+.member-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:12px 18px;border-radius:20px;font-size:13px;font-weight:bold;z-index:200;display:none;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<header><b>🌱 E-SK <span style="color:#86efac">Transparency</span></b><button onclick="openModal('loginModal')">Login</button></header>
+
+<nav id="mainNav">
+<button class="active" onclick="go('home',this)">🏠 Home</button>
+<button onclick="go('members',this)">👥 KK Members</button>
+<button onclick="go('projects',this)">📁 Projects</button>
+<button onclick="go('attendance',this)">✅ Attendance</button>
+<button onclick="go('budget',this)">💰 Budget</button>
+<button onclick="go('dashboard',this)">📊 Dashboard</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page">
+  <div class="hero">
+    <small>✨ BARANGAY MAPATAG • HAMTIC, ANTIQUE</small>
+    <h1>Saan napunta<br>ang <span>pondo?</span></h1>
+    <p>Track SK projects, budget at youth activities — transparent for all KK members sang Mapatag.</p>
+    <div class="hero-search">
+      <input id="searchHome" placeholder="🔍 Search project..." oninput="searchProject(this.value)">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-green" onclick="go('projects',null)">📁 View Projects</button>
+      <button class="btn-white" onclick="openModal('addProjectModal')">➕ Add Incoming</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <button class="stat" onclick="filterIncoming('ALL')"><span>📁</span><b id="countProj">0</b><small>All Projects</small></button>
+    <button class="stat" onclick="filterIncoming('INCOMING')"><span>🆕</span><b id="countIncoming">0</b><small>Incoming</small></button>
+    <button class="stat" onclick="go('budget',null)"><span>💰</span><b id="budgetPct">65%</b><small>Budget Used</small></button>
+    <button class="stat" onclick="go('members',null)"><span>👥</span><b id="countMembers">0</b><small>KK Members</small></button>
+  </div>
+
+  <div class="section"><h3>⚡ Quick Actions</h3><div class="quick">
+    <button onclick="openModal('addProjectModal')"><span>➕</span><small>Add Incoming</small></button>
+    <button onclick="go('projects',null)"><span>🏀</span><small>Projects</small></button>
+    <button onclick="go('budget',null)"><span>💰</span><small>Budget</small></button>
+    <button onclick="go('attendance',null)"><span>✅</span><small>Attendance</small></button>
+    <button onclick="openModal('announceModal')"><span>📢</span><small>Announce</small></button>
+    <button onclick="openModal('contactModal')"><span>📞</span><small>Contact</small></button>
+  </div></div>
+
+  <div class="card">
+    <div class="card-head"><h3>🆕 Incoming Projects</h3><button onclick="openModal('addProjectModal')">+ Add New →</button></div>
+    <p style="font-size:12px;color:#64748b">Mga parating na projects sang SK Mapatag.</p>
+    <div class="filter-row">
+      <button id="f-ALL" class="active" onclick="filterIncoming('ALL')">All</button>
+      <button id="f-INCOMING" onclick="filterIncoming('INCOMING')">🆕 Incoming</button>
+      <button id="f-SPORTS" onclick="filterIncoming('SPORTS')">🏀 Sports</button>
+      <button id="f-ENVIRONMENT" onclick="filterIncoming('ENVIRONMENT')">🌳 Environment</button>
+      <button id="f-EDUCATION" onclick="filterIncoming('EDUCATION')">💻 Education</button>
+      <button id="f-HEALTH" onclick="filterIncoming('HEALTH')">❤️ Health</button>
+    </div>
+    <div id="incomingList"></div>
+    <button class="btn-yellow" onclick="openModal('addProjectModal')">➕ Add Incoming Project</button>
+    <button class="btn2" onclick="go('projects',null)">See All Projects →</button>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>⭐ Featured Incoming</h3><button onclick="nextFeatured()">Next →</button></div>
+    <div id="featuredBox"></div>
+    <div style="display:flex;gap:8px"><button class="btn2" style="flex:1" onclick="prevFeatured()">← Prev</button><button class="btn" style="flex:1;margin-top:0" onclick="viewFeatured()">View Details</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>💰 Budget Transparency</h3><button onclick="go('budget',null)">Full Report →</button></div>
+    <p style="text-align:center;font-size:13px"><b>Total:</b> ₱150,000 | <b>Used:</b> <span id="usedText">₱97,500</span> | <b>Left:</b> <span id="leftText">₱52,500</span></p>
+    <div class="progress"><div id="progressBar"></div></div>
+    <button class="btn" onclick="go('budget',null)">View Budget Report</button>
+    <button class="btn2" onclick="downloadReport()">⬇ Download Report</button>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>📢 Announcements</h3><button onclick="openModal('announceModal')">View All</button></div>
+    <div id="announceList"></div>
+    <button class="btn2" onclick="openModal('addAnnounceModal')">+ Add Announcement</button>
+  </div>
+</div>
+
+<div id="page-members" class="page hidden"><div class="card"><h3>👥 KK Members (<span id="memberCount2">0</span>)</h3><input id="searchMember" placeholder="🔍 Search member..." oninput="renderMembers()"><div id="memberList"></div><button class="btn" onclick="addMember()">+ Add Member</button><button class="btn2" onclick="go('home',null)">← Back to Home</button></div></div>
+
+<div id="page-projects" class="page hidden"><div class="card"><h3>📁 All Projects</h3><div id="projectList2"></div><button class="btn" onclick="openModal('addProjectModal')">+ Add Incoming Project</button><button class="btn2" onclick="go('home',null)">← Back to Home</button></div></div>
+
+<div id="page-attendance" class="page hidden"><div class="card"><h3>✅ Attendance</h3><p style="font-size:20px;text-align:center;margin:12px 0">Present: <b id="presentCount">85</b> / <span id="totalCount">120</span></p><div class="progress"><div id="attendBar" style="width:70%"></div></div><button class="btn" onclick="markPresent()">✓ Mark Me Present</button><button class="btn2" onclick="resetAttendance()">Reset</button><button class="btn2" onclick="go('home',null)">← Back to Home</button></div></div>
+
+<div id="page-budget" class="page hidden"><div class="card"><h3>💰 Budget Breakdown</h3><p>Total ₱150,000 | Used <span id="used2">₱97,500</span> | Left <span id="left2">₱52,500</span></p><div class="progress"><div id="progressBar2"></div></div><div id="budgetList" style="margin-top:12px"></div><button class="btn" onclick="downloadReport()">⬇ Download Report</button><button class="btn2" onclick="go('home',null)">← Back</button></div></div>
+
+<div id="page-dashboard" class="page hidden"><div class="card"><h3>📊 Dashboard</h3><p style="line-height:2">📁 Projects: <b id="dashCount">0</b><br>🆕 Incoming: <b id="dashIncoming">0</b><br>✅ Done: <b id="dashDone">0</b><br>👥 Members: <b id="dashMembers">0</b><br>💰 Budget Used: <b id="dashBudget">65%</b></p><button class="btn" onclick="resetAll()">🔄 Reset All Data</button><button class="btn2" onclick="go('home',null)">← Back to Home</button></div></div>
+
+<footer><b>E-SK: SK Transparency Portal</b><br>Barangay Mapatag, Hamtic, Antique<br><button onclick="openModal('aboutModal')">About</button> • <button onclick="openModal('contactModal')">Contact</button> • <button onclick="go('home',null)">Home</button><br>© 2026 E-SK Mapatag</footer>
+
+<!-- MODALS -->
+<div id="addProjectModal" class="modal"><div class="box">
+  <h3>➕ Add Incoming Project</h3>
+  <label style="font-size:12px;font-weight:bold">Project Name *</label><input id="pName" placeholder="Ex: Youth Sports Fest">
+  <label style="font-size:12px;font-weight:bold">Category</label><select id="pCat"><option>SPORTS</option><option>ENVIRONMENT</option><option>EDUCATION</option><option>HEALTH</option><option>OTHERS</option></select>
+  <label style="font-size:12px;font-weight:bold">Date</label><input id="pDate" type="date">
+  <label style="font-size:12px;font-weight:bold">Place</label><input id="pPlace" placeholder="Ex: Mapatag Plaza">
+  <label style="font-size:12px;font-weight:bold">Budget</label><input id="pBudget" type="number" placeholder="Ex: 15000">
+  <label style="font-size:12px;font-weight:bold">Description</label><textarea id="pDesc" rows="2" placeholder="Ano ang project?"></textarea>
+  <button class="btn" onclick="saveIncomingProject()">✅ Save Incoming Project</button><button class="btn2" onclick="closeModal('addProjectModal')">Cancel</button><p id="addMsg" style="color:red;font-size:12px"></p>
+</div></div>
+
+<div id="loginModal" class="modal"><div class="box"><h3>🔐 Admin Login</h3><input id="user" placeholder="Username: admin"><input id="pass" type="password" placeholder="Password: 1234"><button class="btn" onclick="doLogin()">Login</button><button class="btn2" onclick="closeModal('loginModal')">Close</button><p id="loginMsg" style="color:red"></p></div></div>
+<div id="detailModal" class="modal"><div class="box"><h3 id="detailTitle">Details</h3><p id="detailText" style="line-height:1.7;font-size:14px"></p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="joinProject()">✓ Join Project</button><button class="btn2" style="flex:1" onclick="closeModal('detailModal')">Close</button></div><button class="btn2" style="background:#fee2e2;color:#991b1b;border-color:#fecaca" onclick="deleteCurrent()">🗑 Delete Project</button></div></div>
+<div id="aboutModal" class="modal"><div class="box"><h3>About E-SK</h3><p style="line-height:1.7">Transparency portal for SK Mapatag, Hamtic, Antique. Para makita sang tanan nga KK members kung diin naga-kadto ang pondo kag ano ang mga incoming projects.</p><button class="btn" onclick="closeModal('aboutModal')">Close</button></div></div>
+<div id="contactModal" class="modal"><div class="box"><h3>📞 Contact</h3><p style="line-height:1.8">📍 Brgy. Hall, Mapatag, Hamtic, Antique<br>📧 sk.mapatag@gmail.com<br>📞 0912-345-6789<br>🕐 Mon - Fri, 8AM - 5PM</p><button class="btn" onclick="closeModal('contactModal')">Close</button></div></div>
+<div id="announceModal" class="modal"><div class="box"><h3>📢 Announcements</h3><div id="announceFull"></div><button class="btn" onclick="closeModal('announceModal')">Close</button></div></div>
+<div id="addAnnounceModal" class="modal"><div class="box"><h3>📢 Add Announcement</h3><input id="aTitle" placeholder="Ex: KK Assembly"><textarea id="aText" rows="3" placeholder="Details..."></textarea><button class="btn" onclick="saveAnnounce()">✅ Post Announcement</button><button class="btn2" onclick="closeModal('addAnnounceModal')">Cancel</button></div></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let defaultProjects=[
+ {name:"Inter-Purok Basketball League",date:"2026-12-05",place:"Mapatag Plaza",amountNum:25000,status:"INCOMING",cat:"SPORTS",emoji:"🏀",color:"#fef3c7",desc:"Basketball league for all puroks. Ages 15-30. Register na!"},
+ {name:"Clean-Up Drive & Tree Planting",date:"2026-12-12",place:"Brgy. Road, Mapatag",amountNum:8000,status:"INCOMING",cat:"ENVIRONMENT",emoji:"🌳",color:"#dcfce7",desc:"Clean-up + 100 seedlings. Bring water bottle."},
+ {name:"Computer Literacy Workshop",date:"2027-01-10",place:"Brgy. Hall, Mapatag",amountNum:12000,status:"INCOMING",cat:"EDUCATION",emoji:"💻",color:"#dbeafe",desc:"Free computer workshop for youth. Limited slots."},
+ {name:"Feeding Program for Kids",date:"2026-11-20",place:"Brgy. Hall",amountNum:10000,status:"DONE",cat:"HEALTH",emoji:"❤️",color:"#fce7f3",desc:"Feeding program done. 80 kids served."},
+ {name:"Youth Leadership Seminar",date:"2026-11-15",place:"Brgy. Hall",amountNum:7500,status:"DONE",cat:"EDUCATION",emoji:"🎓",color:"#ede9fe",desc:"Leadership seminar done. 45 youth attended."}
+];
+let projects = JSON.parse(localStorage.getItem('esk_projects') || 'null') || defaultProjects;
+let members = JSON.parse(localStorage.getItem('esk_members') || 'null') || ["Juan Dela Cruz - Purok 1","Maria Santos - Purok 2","Jose Reyes - Purok 3","Ana Lopez - Purok 1","Mark Villanueva - Purok 4"];
+let announces = JSON.parse(localStorage.getItem('esk_announces') || 'null') || [{title:"KK Assembly Dec 1, 3PM",text:"Sa Brgy. Hall. Attendance is a must."},{title:"Basketball Registration",text:"Until Dec 3 lang. Palista na!"}];
+let present = parseInt(localStorage.getItem('esk_present') || '85');
+let feat=0, currentFilter='ALL', currentViewProject=0;
+function save(){localStorage.setItem('esk_projects',JSON.stringify(projects));localStorage.setItem('esk_members',JSON.stringify(members));localStorage.setItem('esk_announces',JSON.stringify(announces));localStorage.setItem('esk_present',present);}
+function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById('page-'+id).classList.remove('hidden');document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{document.querySelectorAll('#mainNav button').forEach(b=>{if(b.textContent.toLowerCase().includes(id))b.classList.add('active')});}window.scrollTo(0,0);}
+function emojiFor(cat){return cat==='SPORTS'?'🏀':cat==='ENVIRONMENT'?'🌳':cat==='EDUCATION'?'💻':cat==='HEALTH'?'❤️':'📁';}
+function colorFor(cat){return cat==='SPORTS'?'#fef3c7':cat==='ENVIRONMENT'?'#dcfce7':cat==='EDUCATION'?'#dbeafe':cat==='HEALTH'?'#fce7f3':'#ede9fe';}
+function daysLeft(d){let diff=Math.ceil((new Date(d)-new Date())/(1000*60*60*24));if(diff<0)return "Done";if(diff===0)return "Today!";return "In "+diff+" days";}
+function fmt(n){return "₱"+Number(n).toLocaleString();}
+function getFiltered(){if(currentFilter==='ALL')return projects;if(currentFilter==='INCOMING')return projects.filter(p=>p.status==='INCOMING');return projects.filter(p=>p.cat===currentFilter);}
+function projectCard(p,idx,showBtns){
+ return `<div class="project"><div class="project-img" style="background:${p.color}">${p.emoji}</div><div style="flex:1"><b>${p.name}</b><br><small>📅 ${p.date} • 📍 ${p.place} • ${fmt(p.amountNum)}</small><br><span class="badge badge-purple">${p.cat}</span> <span class="badge ${p.status==='INCOMING'?'badge-yellow':'badge-green'}">${p.status}</span> <span class="countdown">⏳ ${daysLeft(p.date)}</span><p style="font-size:12px;color:#64748b;margin-top:4px">${p.desc}</p></div><div style="display:flex;flex-direction:column;gap:5px"><button class="small-btn" onclick="viewProject(${idx})">Details</button>${showBtns?`<button class="small-btn" onclick="joinProjectBy(${idx})">✓ Join</button><button class="small-btn" style="color:red" onclick="deleteProject(${idx})">Delete</button>`:''}</div></div>`;
+}
+function renderIncoming(){
+ let list=getFiltered();let el=document.getElementById('incomingList');
+ if(list.length===0){el.innerHTML="<p style='text-align:center;padding:14px;color:#64748b'>No projects here.<br><button class='small-btn' onclick=\"openModal('addProjectModal')\">+ Add One</button></p>";}
+ else el.innerHTML=list.map(p=>projectCard(p,projects.indexOf(p),true)).join('');
+ updateCounts();
+}
+function renderAllProjects2(){document.getElementById('projectList2').innerHTML=projects.map((p,i)=>projectCard(p,i,false)).join('');}
+function updateCounts(){
+ let inc=projects.filter(p=>p.status==='INCOMING').length;let done=projects.filter(p=>p.status==='DONE').length;
+ let used=projects.reduce((s,p)=>s+p.amountNum,0);let total=150000;let left=total-used;let pct=Math.round(used/total*100);
+ document.getElementById('countProj').innerText=projects.length;
+ document.getElementById('countIncoming').innerText=inc;
+ document.getElementById('countMembers').innerText=members.length;
+ document.getElementById('memberCount2').innerText=members.length;
+ document.getElementById('budgetPct').innerText=pct+'%';
+ document.getElementById('usedText').innerText=fmt(used);document.getElementById('leftText').innerText=fmt(left);
+ document.getElementById('used2').innerText=fmt(used);document.getElementById('left2').innerText=fmt(left);
+ document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressBar2').style.width=pct+'%';
+ document.getElementById('dashCount').innerText=projects.length;document.getElementById('dashIncoming').innerText=inc;document.getElementById('dashDone').innerText=done;document.getElementById('dashMembers').innerText=members.length;document.getElementById('dashBudget').innerText=pct+'%';
+ document.getElementById('presentCount').innerText=present;document.getElementById('totalCount').innerText=members.length>120?members.length:120;
+ document.getElementById('budgetList').innerHTML=projects.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:13px"><span>${p.emoji} ${p.name}</span><b>${fmt(p.amountNum)}</b></div>`).join('');
+}
+function filterIncoming(f){currentFilter=f;document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('active'));let btn=document.getElementById('f-'+f);if(btn)btn.classList.add('active');renderIncoming();}
+function renderFeatured(){let inc=projects.filter(p=>p.status==='INCOMING');if(inc.length===0){document.getElementById('featuredBox').innerHTML="No incoming yet.";return;}let p=inc[feat%inc.length];document.getElementById('featuredBox').innerHTML=`<div class="project"><div class="project-img" style="background:${p.color};width:70px;height:70px;font-size:36px">${p.emoji}</div><div><b>${p.name}</b><br><small>${p.date} • ${p.place}</small><br><span class="badge badge-blue">${fmt(p.amountNum)}</span> <span class="badge badge-yellow">${p.status}</span> <span class="countdown">⏳ ${daysLeft(p.date)}</span><p style="font-size:12px;margin-top:4px">${p.desc}</p></div></div>`;}
+function nextFeatured(){let inc=projects.filter(p=>p.status==='INCOMING');feat=(feat+1)%inc.length;renderFeatured();}
+function prevFeatured(){let inc=projects.filter(p=>p.status==='INCOMING');feat=(feat-1+inc.length)%inc.length;renderFeatured();}
+function viewFeatured(){let inc=projects.filter(p=>p.status==='INCOMING');viewProject(projects.indexOf(inc[feat%inc.length]));}
+function viewProject(i){currentViewProject=i;let p=projects[i];document.getElementById('detailTitle').innerText=p.emoji+" "+p.name;document.getElementById('detailText').innerHTML=`<b>Date:</b> ${p.date} (${daysLeft(p.date)})<br><b>Place:</b> ${p.place}<br><b>Budget:</b> ${fmt(p.amountNum)}<br><b>Category:</b> ${p.cat}<br><b>Status:</b> ${p.status}<br><br>${p.desc}`;openModal('detailModal');}
+function joinProject(){toast("You joined: "+projects[currentViewProject].name);closeModal('detailModal');}
+function joinProjectBy(i){currentViewProject=i;joinProject();}
+function deleteProject(i){if(confirm("Delete "+projects[i].name+"?")){projects.splice(i,1);save();renderAll();toast("Deleted!");}}
+function deleteCurrent(){deleteProject(currentViewProject);closeModal('detailModal');}
+function saveIncomingProject(){
+ let n=document.getElementById('pName').value.trim();let cat=document.getElementById('pCat').value;let d=document.getElementById('pDate').value;let pl=document.getElementById('pPlace').value.trim()||"Mapatag Plaza";let b=document.getElementById('pBudget').value.trim()||"0";let desc=document.getElementById('pDesc').value.trim()||"New incoming project.";
+ if(!n){document.getElementById('addMsg').innerText="⚠️ Please enter Project Name!";return;}
+ if(!d){document.getElementById('addMsg').innerText="⚠️ Please pick a Date!";return;}
+ projects.unshift({name:n,date:d,place:pl,amountNum:Number(b),status:"INCOMING",cat:cat,emoji:emojiFor(cat),color:colorFor(cat),desc:desc});
+ document.getElementById('pName').value="";document.getElementById('pDate').value="";document.getElementById('pPlace').value="";document.getElementById('pBudget').value="";document.getElementById('pDesc').value="";document.getElementById('addMsg').innerText="";
+ save();closeModal('addProjectModal');currentFilter='INCOMING';renderAll();filterIncoming('INCOMING');toast("✅ Added: "+n);
+}
+function searchProject(q){let f=projects.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));document.getElementById('incomingList').innerHTML=f.map(p=>projectCard(p,projects.indexOf(p),true)).join('');}
+function doSearch(){let q=document.getElementById('searchHome').value;if(!q){toast("Type a project to search");renderIncoming();}else toast("Showing: "+q);}
+function renderMembers(){let q=(document.getElementById('searchMember')?.value||'').toLowerCase();let list=members.filter(m=>m.toLowerCase().includes(q));document.getElementById('memberList').innerHTML=list.map((m,i)=>`<div class="member-row"><span>👤 ${m}</span><button class="small-btn" style="color:red" onclick="deleteMember(${members.indexOf(m)})">Delete</button></div>`).join('')||"<p style='text-align:center;color:#64748b;padding:12px'>No members found.</p>";}
+function addMember(){let n=prompt("Member name + Purok (Ex: Juan - Purok 1):");if(n){members.push(n);save();renderMembers();updateCounts();toast("Member added!");}}
+function deleteMember(i){if(confirm("Delete member?")){members.splice(i,1);save();renderMembers();updateCounts();}}
+function markPresent(){present++;save();updateCounts();toast("Marked Present! Total: "+present);}
+function resetAttendance(){present=85;save();updateCounts();toast("Attendance reset");}
+function renderAnnounce(){document.getElementById('announceList').innerHTML=announces.map(a=>`<p style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px"><b>📢 ${a.title}</b><br><span style="color:#64748b">${a.text}</span></p>`).join('');document.getElementById('announceFull').innerHTML=document.getElementById('announceList').innerHTML;}
+function saveAnnounce(){let t=document.getElementById('aTitle').value.trim();let x=document.getElementById('aText').value.trim();if(!t||!x){toast("Fill up all fields!");return;}announces.unshift({title:t,text:x});document.getElementById('aTitle').value="";document.getElementById('aText').value="";save();renderAnnounce();closeModal('addAnnounceModal');toast("Announcement posted!");}
+function downloadReport(){let used=projects.reduce((s,p)=>s+p.amountNum,0);let txt="E-SK MAPATAG BUDGET REPORT\nTotal: 150000\nUsed: "+used+"\nLeft: "+(150000-used)+"\n\nPROJECTS:\n"+projects.map(p=>p.name+" - "+fmt(p.amountNum)+" - "+p.status).join("\n");let a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='E-SK-Mapatag-Report.txt';a.click();toast("Report downloaded!");}
+function openModal(id){document.getElementById(id).style.display='flex';}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function doLogin(){let u=document.getElementById('user').value,p=document.getElementById('pass').value;if(u==='admin'&&p==='1234'){toast("Welcome Admin!");closeModal('loginModal');}else document.getElementById('loginMsg').innerText="Wrong! Try admin / 1234";}
+function resetAll(){if(confirm("Reset all to default?")){localStorage.clear();location.reload();}}
+function renderAll(){renderIncoming();renderAllProjects2();renderFeatured();renderMembers();renderAnnounce();updateCounts();}
+renderAll();
+</script>
+</body>
+</html>
